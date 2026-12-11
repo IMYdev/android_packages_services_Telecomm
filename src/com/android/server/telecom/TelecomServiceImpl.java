@@ -27,6 +27,7 @@ import static android.Manifest.permission.WRITE_SECURE_SETTINGS;
 import android.app.ActivityManager;
 import android.app.AppOpsManager;
 import android.content.ComponentName;
+import android.content.ContentProvider;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
@@ -1530,7 +1531,7 @@ public class TelecomServiceImpl {
                 /*|| icon.getType() == Icon.TYPE_URI_ADAPTIVE_BITMAP*/)) {
 
             int callingUserId = UserHandle.getCallingUserId();
-            int requestingUserId = StatusHints.getUserIdFromAuthority(
+            int requestingUserId = ContentProvider.getUserIdFromAuthority(
                     icon.getUri().getAuthority(), callingUserId);
             if(callingUserId != requestingUserId) {
                 // If we are transcending the profile boundary, throw an error.
